@@ -9,7 +9,6 @@ import (
 	bankprecompile "github.com/shardeum/shardeum-evm/precompiles/bank"
 	"github.com/shardeum/shardeum-evm/precompiles/bech32"
 	cmn "github.com/shardeum/shardeum-evm/precompiles/common"
-	"github.com/shardeum/shardeum-evm/precompiles/p256"
 	erc20Keeper "github.com/shardeum/shardeum-evm/x/erc20/keeper"
 	evmkeeper "github.com/shardeum/shardeum-evm/x/vm/keeper"
 
@@ -87,10 +86,7 @@ func NewAvailableStaticPrecompiles(
 		opt(&options)
 	}
 	// Clone the mapping from the latest EVM fork.
-	precompiles := maps.Clone(vm.PrecompiledContractsPrague)
-
-	// secp256r1 precompile as per EIP-7212
-	p256Precompile := &p256.Precompile{}
+	precompiles := maps.Clone(vm.PrecompiledContractsOsaka)
 
 	bech32Precompile, err := bech32.NewPrecompile(bech32PrecompileBaseGas)
 	if err != nil {
@@ -101,7 +97,6 @@ func NewAvailableStaticPrecompiles(
 
 	// Stateless precompiles
 	precompiles[bech32Precompile.Address()] = bech32Precompile
-	precompiles[p256Precompile.Address()] = p256Precompile
 
 	// Stateful precompiles
 	precompiles[bankPrecompile.Address()] = bankPrecompile

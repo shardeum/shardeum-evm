@@ -12,7 +12,6 @@ import (
 	distprecompile "github.com/shardeum/shardeum-evm/precompiles/distribution"
 	govprecompile "github.com/shardeum/shardeum-evm/precompiles/gov"
 	ics20precompile "github.com/shardeum/shardeum-evm/precompiles/ics20"
-	"github.com/shardeum/shardeum-evm/precompiles/p256"
 	slashingprecompile "github.com/shardeum/shardeum-evm/precompiles/slashing"
 	stakingprecompile "github.com/shardeum/shardeum-evm/precompiles/staking"
 	erc20Keeper "github.com/shardeum/shardeum-evm/x/erc20/keeper"
@@ -33,14 +32,8 @@ func NewStaticPrecompiles() StaticPrecompiles {
 	return make(StaticPrecompiles)
 }
 
-func (s StaticPrecompiles) WithPraguePrecompiles() StaticPrecompiles {
-	maps.Copy(s, vm.PrecompiledContractsPrague)
-	return s
-}
-
-func (s StaticPrecompiles) WithP256Precompile() StaticPrecompiles {
-	p256Precompile := &p256.Precompile{}
-	s[p256Precompile.Address()] = p256Precompile
+func (s StaticPrecompiles) WithOsakaPrecompiles() StaticPrecompiles {
+	maps.Copy(s, vm.PrecompiledContractsOsaka)
 	return s
 }
 
