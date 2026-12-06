@@ -7,6 +7,7 @@ import (
 	"github.com/ethereum/go-ethereum/common"
 	ethtypes "github.com/ethereum/go-ethereum/core/types"
 	testconstants "github.com/shardeum/shardeum-evm/testutil/constants"
+	"github.com/shardeum/shardeum-evm/testutil/integration/evm/utils"
 	utiltx "github.com/shardeum/shardeum-evm/testutil/tx"
 	"github.com/shardeum/shardeum-evm/x/vm/keeper/testdata"
 	"github.com/shardeum/shardeum-evm/x/vm/types"
@@ -75,7 +76,7 @@ func DoBenchmark(b *testing.B, txBuilder TxBuilder) {
 		err = authante.DeductFees(suite.Network.App.GetBankKeeper(), suite.Network.GetContext(), suite.Network.App.GetAccountKeeper().GetAccount(ctx, msg.GetFrom()), fees)
 		require.NoError(b, err)
 
-		rsp, err := suite.Network.App.GetEVMKeeper().EthereumTx(ctx, msg)
+		rsp, err := utils.ExecuteAnteVerifiedEthereumTx(ctx, suite.Network.App.GetEVMKeeper(), msg)
 		require.NoError(b, err)
 		require.False(b, rsp.Failed())
 	}
@@ -200,7 +201,7 @@ func BenchmarkMessageCall(b *testing.B) {
 		err = authante.DeductFees(suite.Network.App.GetBankKeeper(), suite.Network.GetContext(), suite.Network.App.GetAccountKeeper().GetAccount(ctx, msg.GetFrom()), fees)
 		require.NoError(b, err)
 
-		rsp, err := suite.Network.App.GetEVMKeeper().EthereumTx(ctx, msg)
+		rsp, err := utils.ExecuteAnteVerifiedEthereumTx(ctx, suite.Network.App.GetEVMKeeper(), msg)
 		require.NoError(b, err)
 		require.False(b, rsp.Failed())
 	}

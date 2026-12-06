@@ -13,6 +13,7 @@ import (
 	"github.com/shardeum/shardeum-evm/precompiles/testutil"
 	chainutil "github.com/shardeum/shardeum-evm/testutil"
 	testconstants "github.com/shardeum/shardeum-evm/testutil/constants"
+	"github.com/shardeum/shardeum-evm/testutil/integration/evm/utils"
 	"github.com/shardeum/shardeum-evm/testutil/keyring"
 	"github.com/shardeum/shardeum-evm/x/vm/statedb"
 	evmtypes "github.com/shardeum/shardeum-evm/x/vm/types"
@@ -785,7 +786,7 @@ func (s *PrecompileTestSuite) TestCMS() {
 			signedMsg, err := s.factory.SignMsgEthereumTx(s.keyring.GetPrivKey(0), msgEthereumTx)
 			s.Require().NoError(err, "failed to sign Ethereum message")
 
-			resp, err := s.network.App.GetEVMKeeper().EthereumTx(ctx, &signedMsg)
+			resp, err := utils.ExecuteAnteVerifiedEthereumTx(ctx, s.network.App.GetEVMKeeper(), &signedMsg)
 
 			// Check results
 			if tc.expPass {
